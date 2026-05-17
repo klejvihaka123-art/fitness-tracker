@@ -10,7 +10,8 @@ function Programs({ user }) {
   useEffect(() => {
     const saved = JSON.parse(localStorage.getItem(`gym_assistant_programs_${user.email}`)) || [];
     setPrograms(saved);
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user.email]);
 
   // Funksioni për të shtuar një program të ri në listë
   const createProgram = () => {

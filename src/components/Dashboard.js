@@ -9,7 +9,8 @@ function Dashboard({ user }) {
     const savedPrograms = JSON.parse(localStorage.getItem(`gym_assistant_programs_${user.email}`)) || [];
     setHistory(savedHistory);
     setPrograms(savedPrograms);
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user.email]);
 
   return (
     <div style={styles.container}>

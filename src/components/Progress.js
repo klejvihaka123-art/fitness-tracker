@@ -26,7 +26,8 @@ function Progress({ user }) {
     if (exercisesList.length > 0) {
       setSelectedExercise(exercisesList[0]);
     }
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user.email]);
 
   // Funksioni që filtron të dhënat vetëm për ushtrimin që kemi zgjedhur në menu
   const getProgressData = () => {

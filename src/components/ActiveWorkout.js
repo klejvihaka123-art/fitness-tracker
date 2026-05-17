@@ -20,7 +20,8 @@ function ActiveWorkout({ user }) {
     if (foundProgram) {
       setProgram(foundProgram);
     }
-  }, [id]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id, user.email]);
 
   if (!program) return <div style={styles.container}><h2 style={{color: 'white'}}>Po ngarkohet...</h2></div>;
 

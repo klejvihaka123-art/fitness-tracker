@@ -19,7 +19,8 @@ function ProgramDetails({ user }) {
     if (foundProgram) {
       setProgram(foundProgram);
     }
-  }, [id]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id, user.email]);
 
   // Përditëso ushtrimin e parë në formë kur ndërrojmë kategorinë e muskujve
   const filteredExercises = EXERCISE_DATABASE.filter(ex => ex.category === selectedCategory);
@@ -28,6 +29,7 @@ function ProgramDetails({ user }) {
     if (filteredExercises.length > 0) {
       setSelectedExercise(filteredExercises[0].name);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedCategory]);
 
   // Funksioni për të shtuar ushtrimin e zgjedhur brenda këtij programi

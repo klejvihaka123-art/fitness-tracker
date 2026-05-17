@@ -7,7 +7,8 @@ function History({ user }) {
     const savedHistory = JSON.parse(localStorage.getItem(`gym_history_${user.email}`)) || [];
     // I rendisim në të kundërt (reverse) në mënyrë që stërvitja e fundit të dalë gjithmonë në fillim të listës
     setHistory(savedHistory.reverse());
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user.email]);
 
   return (
     <div style={styles.container}>
